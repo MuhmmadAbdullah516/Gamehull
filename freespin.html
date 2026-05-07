@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Spin</title>
+
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+      @theme {
+        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --font-montserrat: "Montserrat", "Montserrat Fallback", sans-serif;
+
+        --color-primary: #2563EB;
+        --color-primary-hover: #1D4ED8;
+        --color-primary-dark-hover: #3B82F6;
+
+        --color-bg: #FFFFFF;
+        --color-bg-dark: #080D1C;
+        --color-bg-header: #FFFFFF;
+        --color-bg-dark-header: #080D1C;
+        --color-bg-muted: #F1F5F9;
+        --color-bg-dark-muted: rgba(255, 255, 255, 0.06);
+        --color-bg-hover: #E2E8F0;
+        --color-bg-dark-hover: rgba(255, 255, 255, 0.09);
+
+        --color-text: #0F172A;
+        --color-text-dark: #F1F5F9;
+        --color-text-muted: #64748B;
+        --color-text-dark-muted: rgba(255, 255, 255, 0.55);
+        --color-text-subtle: #94A3B8;
+        --color-text-dark-subtle: rgba(255, 255, 255, 0.28);
+        --color-text-heading: #0F172A;
+        --color-text-dark-heading: #FFFFFF;
+        --color-text-body: #475569;
+        --color-text-dark-body: #A1A1AA;
+        --color-text-dim: #94A3B8;
+        --color-text-dark-dim: #52525B;
+
+        --color-border: rgba(15, 23, 42, 0.09);
+        --color-border-DEFAULT: rgba(15, 23, 42, 0.09);
+        --color-border-dark: rgba(96, 165, 250, 0.12);
+
+        --color-card-bg: #FFFFFF;
+        --color-card-dark-bg: #0E1629;
+        --color-card-border: rgba(15, 23, 42, 0.09);
+        --color-card-dark-border: rgba(96, 165, 250, 0.18);
+
+        --color-footer-bg: #F1F5F9;
+        --color-footer-dark-bg: #060F1F;
+        --color-footer-heading: #2563EB;
+        --color-footer-dark-heading: #2563EB;
+        --color-footer-text: #475569;
+        --color-footer-dark-text: #71717A;
+        --color-footer-link: #64748B;
+        --color-footer-dark-link: #71717A;
+        --color-footer-border-top: rgba(15, 23, 42, 0.08);
+        --color-footer-dark-border-top: rgba(96, 165, 250, 0.15);
+        --color-footer-bottom-border: rgba(15, 23, 42, 0.08);
+        --color-footer-dark-bottom-border: rgba(96, 165, 250, 0.12);
+
+        --color-tag-bg: rgba(37, 99, 235, 0.07);
+        --color-tag-dark-bg: rgba(37, 99, 235, 0.12);
+        --color-tag-border: rgba(37, 99, 235, 0.2);
+        --color-tag-dark-border: rgba(96, 165, 250, 0.22);
+        --color-tag-text: #1D4ED8;
+        --color-tag-dark-text: #BFDBFE;
+
+        --shadow-header: 0 1px 3px rgba(0, 0, 0, 0.07),
+          0 1px 0 rgba(0, 0, 0, 0.04);
+        --shadow-header-dark: 0 1px 0 rgba(255, 255, 255, 0.04);
+        --shadow-card: 0 2px 16px rgba(15, 23, 42, 0.07);
+        --shadow-card-dark: 0 4px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      @layer base {
+        body {
+          background-color: var(--color-bg);
+          color: var(--color-text);
+          background-image: linear-gradient(180deg, #FFFFFF 0%, #F0F5FF 100%);
+        }
+
+        [data-theme="dark"] body {
+          background-color: var(--color-bg-dark);
+          color: var(--color-text-dark);
+          background-image: radial-gradient(
+              ellipse 85% 55% at 50% -5%,
+              rgba(29, 78, 216, 0.48) 0%,
+              transparent 65%
+            ),
+            linear-gradient(#080D1C, #080D1C);
+        }
+      }
+
+      @layer utilities {
+        [x-cloak] {
+          display: none !important;
+        }
+
+        .tab-content {
+          display: none;
+        }
+
+        .tab-content.active {
+          display: block;
+          animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(5px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen overflow-x-hidden font-sans text-text antialiased dark:text-text-dark">
+    <main class="mx-auto mt-8 mb-10 w-[calc(100%_-_48px)] max-w-[1140px] max-lg:mt-5 max-lg:w-[calc(100%_-_28px)] max-sm:mt-2.5 max-sm:w-[calc(100%_-_20px)]">
+      <section class="px-4 pt-[72px] pb-[70px] text-center max-lg:pt-14 max-lg:pb-12 max-sm:px-0 max-sm:pt-10">
+        <div class="relative z-[1]">
+          <div class="inline-flex items-center gap-2 bg-tag-bg dark:bg-tag-dark-bg border border-tag-border dark:border-tag-dark-border rounded-full py-1.5 px-4 mb-5 text-[12px] font-bold text-primary dark:text-tag-dark-text uppercase tracking-widest transition-colors duration-200">
+            Daily Reward
+          </div>
+          <h1 class="text-[clamp(28px,5vw,44px)] font-black text-text-heading dark:text-text-dark-heading tracking-tight mb-3 transition-colors duration-200">
+            Claim Your Free Spin
+          </h1>
+          <p class="text-[16px] text-text-body dark:text-text-dark-body max-w-[520px] mx-auto mb-8 leading-relaxed transition-colors duration-200">
+            Every account gets one free spin every 24 hours. No deposit needed —
+            just log in and spin to win real credits.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="grid min-h-[381px] grid-cols-[minmax(0,1fr)_415px] items-center gap-[54px] rounded-[15px] border border-card-border bg-card-bg/80 px-9 py-9 shadow-card transition duration-300 hover:border-tag-border hover:shadow-card dark:border-card-dark-border dark:bg-card-dark-bg/70 dark:shadow-card-dark dark:hover:border-tag-dark-border max-lg:grid-cols-1 max-lg:gap-7 max-lg:p-7 max-sm:rounded-[13px] max-sm:p-5"
+        aria-labelledby="page-title"
+      >
+        <div>
+          <span class="inline-flex h-[27px] items-center rounded-full border border-tag-border bg-tag-bg px-3.5 text-sm font-bold text-tag-text dark:border-tag-dark-border dark:bg-tag-dark-bg dark:text-tag-dark-text">
+            Daily Bonus
+          </span>
+
+          <h1
+            id="page-title"
+            class="mt-[17px] mb-2.5 max-w-[580px] text-[clamp(34px,3.1vw,43px)] leading-[1.12] font-semibold tracking-[-0.03em] text-text-heading dark:text-text-dark-heading"
+          >
+            Spin the Wheel &amp; Win
+          </h1>
+
+          <p class="max-w-[566px] text-[16.5px] leading-[1.6] tracking-[-0.01em] text-text-body dark:text-text-dark-body">
+            Deposit $50 or more in a day to unlock 1 free spin on our prize
+            wheel. Claim your spin and win bonus freeplay credits!
+          </p>
+
+          <div
+            id="dailyProgressCard"
+            data-current="0"
+            data-target="50"
+            class="mt-[37px] w-[min(433px,100%)] rounded-2xl border border-card-border bg-bg-muted px-[19px] py-[17px] transition duration-300 hover:border-tag-border dark:border-card-dark-border dark:bg-bg-dark-muted dark:hover:border-tag-dark-border"
+            aria-label="Daily deposit progress"
+          >
+            <div class="flex items-center justify-between gap-4 text-sm tracking-[0.04em] text-text-body uppercase dark:text-text-dark-body max-sm:flex-col max-sm:items-start max-sm:gap-1.5">
+              <span>Daily Progress</span>
+              <span class="tracking-normal normal-case">0 spins available</span>
+            </div>
+
+            <div class="mt-3 flex items-center gap-[18px] text-base text-text-body dark:text-text-dark-body max-sm:flex-col max-sm:items-start max-sm:gap-1.5">
+              <strong id="dailyProgressAmount" class="text-[21px] leading-none text-text-heading dark:text-text-dark-heading">$0.00</strong>
+              <span id="dailyProgressTarget">/ $50</span>
+            </div>
+
+            <progress id="dailyProgressNative" class="sr-only" value="0" max="50">
+              0%
+            </progress>
+
+            <div
+              class="mt-[17px] h-1.5 overflow-hidden rounded-full bg-bg-hover dark:bg-bg-dark-hover"
+              role="progressbar"
+              aria-label="Daily deposit progress"
+              aria-valuemin="0"
+              aria-valuemax="50"
+              aria-valuenow="0"
+            >
+              <div
+                id="dailyProgressFill"
+                class="h-full w-0 rounded-full bg-primary transition-all duration-700 ease-out"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid place-items-center max-lg:-order-1" aria-label="Locked prize wheel">
+          <div class="relative grid aspect-square w-[287px] place-items-center rounded-full border border-card-border bg-bg-muted shadow-none transition-all duration-500 ease-out before:absolute before:top-[-1px] before:left-1/2 before:z-10 before:h-0 before:w-0 before:-translate-x-1/2 before:-translate-y-px before:border-x-[10px] before:border-t-[14px] before:border-x-transparent before:border-t-text-subtle hover:scale-[1.025] hover:border-tag-border hover:shadow-[0_24px_70px_rgba(37,99,235,0.24)] dark:border-card-dark-border dark:bg-bg-dark-muted dark:before:border-t-text-dark-heading dark:hover:border-tag-dark-border dark:hover:shadow-[0_28px_90px_rgba(37,99,235,0.34)] max-sm:w-[min(287px,86vw)]">
+            <div class="relative aspect-square w-[252px] overflow-hidden rounded-full border border-card-border bg-bg-muted dark:border-card-dark-border dark:bg-bg-dark-muted max-sm:w-[calc(min(287px,86vw)_-_35px)]">
+              <div class="absolute inset-[18px] rounded-full bg-bg-hover/40 dark:bg-bg-dark-hover/40" aria-hidden="true"></div>
+              <div class="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-text-subtle/35 dark:bg-text-dark-subtle" aria-hidden="true"></div>
+              <div class="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-text-subtle/35 dark:bg-text-dark-subtle" aria-hidden="true"></div>
+              <div class="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 rotate-45 bg-text-subtle/35 dark:bg-text-dark-subtle" aria-hidden="true"></div>
+              <div class="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 -rotate-45 bg-text-subtle/35 dark:bg-text-dark-subtle" aria-hidden="true"></div>
+
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(-22.5deg)_translateY(-84px)_rotate(22.5deg)] dark:text-text-dark-heading">$5</span>
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(22.5deg)_translateY(-84px)_rotate(-22.5deg)] dark:text-text-dark-heading">$2</span>
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(67.5deg)_translateY(-84px)_rotate(-67.5deg)] dark:text-text-dark-heading">$3</span>
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(112.5deg)_translateY(-84px)_rotate(-112.5deg)] dark:text-text-dark-heading">$4</span>
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(157.5deg)_translateY(-84px)_rotate(-157.5deg)] dark:text-text-dark-heading">$5</span>
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(202.5deg)_translateY(-84px)_rotate(-202.5deg)] dark:text-text-dark-heading">$2</span>
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(247.5deg)_translateY(-84px)_rotate(-247.5deg)] dark:text-text-dark-heading">$3</span>
+              <span class="absolute top-1/2 left-1/2 text-2xl leading-none font-bold text-text-muted [transform:rotate(292.5deg)_translateY(-84px)_rotate(-292.5deg)] dark:text-text-dark-heading">$4</span>
+            </div>
+
+            <div class="absolute z-10 grid aspect-square w-[72px] place-items-center rounded-full border-[6px] border-card-bg bg-primary text-card-bg shadow-none transition-all duration-500 ease-out hover:bg-primary-hover hover:shadow-[0_14px_38px_rgba(37,99,235,0.45)] dark:border-bg-dark dark:text-text-dark-heading dark:hover:bg-primary-dark-hover dark:hover:shadow-[0_14px_38px_rgba(37,99,235,0.45)]">
+              <svg class="h-[21px] w-[21px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.9" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.9" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-9 grid grid-cols-6 gap-[13px] max-lg:grid-cols-3 max-sm:grid-cols-2 max-sm:gap-2.5" aria-label="Free spin statistics">
+        <article class="grid min-h-[92px] place-items-center rounded-[14px] border border-card-border bg-card-bg px-3 py-4 text-center shadow-none transition-all duration-300 ease-out hover:-translate-y-1 hover:border-tag-border hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:border-card-dark-border dark:bg-card-dark-bg dark:hover:border-tag-dark-border dark:hover:shadow-[0_18px_44px_rgba(37,99,235,0.24)]">
+          <div>
+            <strong class="mb-2 block text-2xl leading-none text-primary">$0.00</strong>
+            <span class="text-sm text-text-body dark:text-text-dark-body">Today</span>
+          </div>
+        </article>
+
+        <article class="grid min-h-[92px] place-items-center rounded-[14px] border border-card-border bg-card-bg px-3 py-4 text-center shadow-none transition-all duration-300 ease-out hover:-translate-y-1 hover:border-tag-border hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:border-card-dark-border dark:bg-card-dark-bg dark:hover:border-tag-dark-border dark:hover:shadow-[0_18px_44px_rgba(37,99,235,0.24)]">
+          <div>
+            <strong class="mb-2 block text-2xl leading-none text-primary">0</strong>
+            <span class="text-sm text-text-body dark:text-text-dark-body">Available</span>
+          </div>
+        </article>
+
+        <article class="grid min-h-[92px] place-items-center rounded-[14px] border border-card-border bg-card-bg px-3 py-4 text-center shadow-none transition-all duration-300 ease-out hover:-translate-y-1 hover:border-tag-border hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:border-card-dark-border dark:bg-card-dark-bg dark:hover:border-tag-dark-border dark:hover:shadow-[0_18px_44px_rgba(37,99,235,0.24)]">
+          <div>
+            <strong class="mb-2 block text-2xl leading-none text-primary">$0.00</strong>
+            <span class="text-sm text-text-body dark:text-text-dark-body">Total Won</span>
+          </div>
+        </article>
+
+        <article class="grid min-h-[92px] place-items-center rounded-[14px] border border-card-border bg-card-bg px-3 py-4 text-center shadow-none transition-all duration-300 ease-out hover:-translate-y-1 hover:border-tag-border hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:border-card-dark-border dark:bg-card-dark-bg dark:hover:border-tag-dark-border dark:hover:shadow-[0_18px_44px_rgba(37,99,235,0.24)]">
+          <div>
+            <strong class="mb-2 block text-2xl leading-none text-primary">0</strong>
+            <span class="text-sm text-text-body dark:text-text-dark-body">Used Today</span>
+          </div>
+        </article>
+
+        <article class="grid min-h-[92px] place-items-center rounded-[14px] border border-card-border bg-card-bg px-3 py-4 text-center shadow-none transition-all duration-300 ease-out hover:-translate-y-1 hover:border-tag-border hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:border-card-dark-border dark:bg-card-dark-bg dark:hover:border-tag-dark-border dark:hover:shadow-[0_18px_44px_rgba(37,99,235,0.24)]">
+          <div>
+            <strong class="mb-2 block text-2xl leading-none text-primary">0</strong>
+            <span class="text-sm text-text-body dark:text-text-dark-body">Lifetime</span>
+          </div>
+        </article>
+
+        <article class="grid min-h-[92px] place-items-center rounded-[14px] border border-card-border bg-card-bg px-3 py-4 text-center shadow-none transition-all duration-300 ease-out hover:-translate-y-1 hover:border-tag-border hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:border-card-dark-border dark:bg-card-dark-bg dark:hover:border-tag-dark-border dark:hover:shadow-[0_18px_44px_rgba(37,99,235,0.24)]">
+          <div>
+            <strong class="mb-2 block text-2xl leading-none text-primary">$0.00</strong>
+            <span class="text-sm text-text-body dark:text-text-dark-body">Best Win</span>
+          </div>
+        </article>
+      </section>
+
+      <section
+        class="mt-9 min-h-[209px] rounded-[14px] border border-card-border bg-card-bg/80 px-7 py-[27px] shadow-card transition duration-300 hover:border-tag-border dark:border-card-dark-border dark:bg-card-dark-bg/70 dark:shadow-card-dark dark:hover:border-tag-dark-border max-sm:rounded-[13px] max-sm:p-5"
+        aria-labelledby="history-title"
+      >
+        <div class="flex items-center justify-between gap-5">
+          <h2 id="history-title" class="m-0 text-xl leading-none font-semibold tracking-[-0.03em] text-text-heading dark:text-text-dark-heading">
+            Prize History
+          </h2>
+
+          <button
+            class="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-card-border bg-bg-muted px-3 text-xs font-medium text-text-heading shadow-sm shadow-card active:scale-[0.97] transition-all duration-150 hover:border-tag-border hover:bg-bg-hover hover:text-primary-hover disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:border-card-dark-border dark:bg-bg-dark-muted dark:text-text-dark-heading dark:shadow-card-dark dark:hover:border-tag-dark-border dark:hover:bg-bg-dark-hover dark:hover:text-tag-dark-text dark:focus-visible:ring-offset-bg-dark"
+            type="button"
+          >
+            View All
+          </button>
+        </div>
+
+        <p class="mt-[60px] text-center text-[16.5px] text-text-body dark:text-text-dark-body max-sm:mt-[45px]">
+          No prize history yet. Spin the wheel to win!
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const dailyProgressCard = document.getElementById("dailyProgressCard");
+      const dailyProgressAmount = document.getElementById("dailyProgressAmount");
+      const dailyProgressTarget = document.getElementById("dailyProgressTarget");
+      const dailyProgressNative = document.getElementById("dailyProgressNative");
+      const dailyProgressFill = document.getElementById("dailyProgressFill");
+      const dailyProgressBar = dailyProgressFill.parentElement;
+
+      function updateDailyProgress(currentAmount) {
+        const targetAmount = Number(dailyProgressCard.dataset.target) || 50;
+        const current = Math.max(0, Number(currentAmount) || 0);
+        const progress = Math.min((current / targetAmount) * 100, 100);
+
+        dailyProgressCard.dataset.current = String(current);
+        dailyProgressAmount.textContent = `$${current.toFixed(2)}`;
+        dailyProgressTarget.textContent = `/ $${targetAmount}`;
+        dailyProgressNative.value = current;
+        dailyProgressNative.max = targetAmount;
+        dailyProgressNative.textContent = `${Math.round(progress)}%`;
+        dailyProgressBar.setAttribute("aria-valuenow", String(current));
+        dailyProgressBar.setAttribute("aria-valuemax", String(targetAmount));
+        dailyProgressFill.style.width = `${progress}%`;
+      }
+
+      updateDailyProgress(dailyProgressCard.dataset.current);
+    </script>
+  </body>
+</html>
