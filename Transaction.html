@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transactions</title>
+
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+      @theme {
+        --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --font-montserrat: "Montserrat", "Montserrat Fallback", sans-serif;
+
+        --color-primary: #2563EB;
+        --color-primary-hover: #1D4ED8;
+        --color-primary-dark-hover: #3B82F6;
+
+        --color-bg: #FFFFFF;
+        --color-bg-dark: #080D1C;
+        --color-bg-header: #FFFFFF;
+        --color-bg-dark-header: #080D1C;
+        --color-bg-muted: #F1F5F9;
+        --color-bg-dark-muted: rgba(255, 255, 255, 0.06);
+        --color-bg-hover: #E2E8F0;
+        --color-bg-dark-hover: rgba(255, 255, 255, 0.09);
+
+        --color-text: #0F172A;
+        --color-text-dark: #F1F5F9;
+        --color-text-muted: #64748B;
+        --color-text-dark-muted: rgba(255, 255, 255, 0.55);
+        --color-text-subtle: #94A3B8;
+        --color-text-dark-subtle: rgba(255, 255, 255, 0.28);
+        --color-text-heading: #0F172A;
+        --color-text-dark-heading: #FFFFFF;
+        --color-text-body: #475569;
+        --color-text-dark-body: #A1A1AA;
+        --color-text-dim: #94A3B8;
+        --color-text-dark-dim: #52525B;
+
+        --color-border: rgba(15, 23, 42, 0.09);
+        --color-border-DEFAULT: rgba(15, 23, 42, 0.09);
+        --color-border-dark: rgba(96, 165, 250, 0.12);
+
+        --color-card-bg: #FFFFFF;
+        --color-card-dark-bg: #0E1629;
+        --color-card-border: rgba(15, 23, 42, 0.09);
+        --color-card-dark-border: rgba(96, 165, 250, 0.18);
+
+        --color-footer-bg: #F1F5F9;
+        --color-footer-dark-bg: #060F1F;
+        --color-footer-heading: #2563EB;
+        --color-footer-dark-heading: #2563EB;
+        --color-footer-text: #475569;
+        --color-footer-dark-text: #71717A;
+        --color-footer-link: #64748B;
+        --color-footer-dark-link: #71717A;
+        --color-footer-border-top: rgba(15, 23, 42, 0.08);
+        --color-footer-dark-border-top: rgba(96, 165, 250, 0.15);
+        --color-footer-bottom-border: rgba(15, 23, 42, 0.08);
+        --color-footer-dark-bottom-border: rgba(96, 165, 250, 0.12);
+
+        --color-tag-bg: rgba(37, 99, 235, 0.07);
+        --color-tag-dark-bg: rgba(37, 99, 235, 0.12);
+        --color-tag-border: rgba(37, 99, 235, 0.2);
+        --color-tag-dark-border: rgba(96, 165, 250, 0.22);
+        --color-tag-text: #1D4ED8;
+        --color-tag-dark-text: #BFDBFE;
+
+        --shadow-header: 0 1px 3px rgba(0, 0, 0, 0.07),
+          0 1px 0 rgba(0, 0, 0, 0.04);
+        --shadow-header-dark: 0 1px 0 rgba(255, 255, 255, 0.04);
+        --shadow-card: 0 2px 16px rgba(15, 23, 42, 0.07);
+        --shadow-card-dark: 0 4px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      @layer base {
+        body {
+          background-color: var(--color-bg);
+          color: var(--color-text);
+          background-image: linear-gradient(180deg, #FFFFFF 0%, #F0F5FF 100%);
+        }
+        [data-theme="dark"] body {
+          background-color: var(--color-bg-dark);
+          color: var(--color-text-dark);
+          background-image: radial-gradient(
+              ellipse 85% 55% at 50% -5%,
+              rgba(29, 78, 216, 0.48) 0%,
+              transparent 65%
+            ),
+            linear-gradient(#080D1C, #080D1C);
+        }
+      }
+
+      @layer utilities {
+        [x-cloak] {
+          display: none !important;
+        }
+        .tab-content {
+          display: none;
+        }
+        .tab-content.active {
+          display: block;
+          animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(5px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen overflow-x-hidden font-sans antialiased">
+    <main class="mx-auto w-[calc(100%-28px)] max-w-5xl py-8 sm:w-[calc(100%-48px)]">
+      <header class="mb-10 text-center">
+        <h1 class="font-sans text-[48px] font-black leading-[48px] text-text-dark-heading">
+          Transactions
+        </h1>
+        <p class="mt-2 font-sans text-base font-normal leading-[26px] text-text-body dark:text-text-dark-body">
+          View your deposit, cash in, and cash out history in one place
+        </p>
+      </header>
+
+      <section class="mb-6 rounded-xl border border-card-border bg-card-bg px-5 py-4 shadow-card transition duration-300 hover:border-tag-border dark:border-card-dark-border dark:bg-card-dark-bg/70 dark:shadow-card-dark dark:hover:border-tag-dark-border sm:px-6" aria-label="Transaction filters">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <span class="inline-flex items-center gap-2 font-sans text-[13px] font-bold leading-5 text-text-muted uppercase tracking-wide dark:text-text-dark-muted">
+            <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 4h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M7 10h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M11 16h2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            Filter By:
+          </span>
+
+          <div class="group relative sm:w-[142px]" data-dropdown="type">
+            <span class="sr-only">Filter by transaction type</span>
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-[15px] w-[15px] -translate-y-1/2 text-text-muted transition-colors duration-200 group-hover:text-primary dark:text-text-dark-muted dark:group-hover:text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></rect>
+              <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line>
+              <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line>
+              <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></line>
+            </svg>
+            <input id="typeFilter" type="hidden" value="all" />
+            <button id="typeDropdownButton" class="h-9 w-full rounded-lg border border-card-border bg-bg-muted pl-9 pr-8 text-left font-sans text-[13px] font-semibold leading-5 text-text-body outline-none transition duration-200 hover:border-tag-border hover:bg-bg-hover hover:text-primary focus:border-primary dark:border-card-dark-border dark:bg-bg-dark-muted dark:text-text-dark-body dark:hover:border-tag-dark-border dark:hover:bg-bg-dark-hover dark:hover:text-primary" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="typeDropdownLabel">All Types</span>
+            </button>
+            <svg id="typeDropdownIcon" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted transition-all duration-200 group-hover:text-primary dark:text-text-dark-muted dark:group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+            <div id="typeDropdownMenu" class="invisible absolute left-0 top-[calc(100%+12px)] z-40 w-[164px] overflow-hidden rounded-2xl border border-card-border bg-card-bg py-3 opacity-0 shadow-card transition duration-200 dark:border-card-dark-border dark:bg-card-dark-bg dark:shadow-card-dark" role="listbox" aria-label="Filter by transaction type"></div>
+          </div>
+
+          <div class="group relative sm:w-[142px]" data-dropdown="game">
+            <span class="sr-only">Filter by game</span>
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-[15px] w-[15px] -translate-y-1/2 text-text-muted transition-colors duration-200 group-hover:text-primary dark:text-text-dark-muted dark:group-hover:text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 12h4m-2-2v4m10-2h.01M15 12h.01M21 12c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9 9-4.03 9-9z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <input id="gameFilter" type="hidden" value="all" />
+            <button id="gameDropdownButton" class="h-9 w-full rounded-lg border border-card-border bg-bg-muted pl-9 pr-8 text-left font-sans text-[13px] font-semibold leading-5 text-text-body outline-none transition duration-200 hover:border-tag-border hover:bg-bg-hover hover:text-primary focus:border-primary dark:border-card-dark-border dark:bg-bg-dark-muted dark:text-text-dark-body dark:hover:border-tag-dark-border dark:hover:bg-bg-dark-hover dark:hover:text-primary" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="gameDropdownLabel">All Games</span>
+            </button>
+            <svg id="gameDropdownIcon" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted transition-all duration-200 group-hover:text-primary dark:text-text-dark-muted dark:group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+            <div id="gameDropdownMenu" class="invisible absolute left-0 top-[calc(100%+12px)] z-30 w-[178px] overflow-hidden rounded-2xl border border-card-border bg-card-bg py-3 opacity-0 shadow-card transition duration-200 dark:border-card-dark-border dark:bg-card-dark-bg dark:shadow-card-dark" role="listbox" aria-label="Filter by game"></div>
+          </div>
+
+          <div class="group relative sm:w-[142px]" data-dropdown="status">
+            <span class="sr-only">Filter by status</span>
+            <svg class="pointer-events-none absolute left-3 top-1/2 h-[15px] w-[15px] -translate-y-1/2 text-text-muted transition-colors duration-200 group-hover:text-primary dark:text-text-dark-muted dark:group-hover:text-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+            <input id="statusFilter" type="hidden" value="all" />
+            <button id="statusDropdownButton" class="h-9 w-full rounded-lg border border-card-border bg-bg-muted pl-9 pr-8 text-left font-sans text-[13px] font-semibold leading-5 text-text-body outline-none transition duration-200 hover:border-tag-border hover:bg-bg-hover hover:text-primary focus:border-primary dark:border-card-dark-border dark:bg-bg-dark-muted dark:text-text-dark-body dark:hover:border-tag-dark-border dark:hover:bg-bg-dark-hover dark:hover:text-primary" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="statusDropdownLabel">All Status</span>
+            </button>
+            <svg id="statusDropdownIcon" class="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted transition-all duration-200 group-hover:text-primary dark:text-text-dark-muted dark:group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+            <div id="statusDropdownMenu" class="invisible absolute left-0 top-[calc(100%+12px)] z-20 w-[166px] overflow-hidden rounded-2xl border border-card-border bg-card-bg py-3 opacity-0 shadow-card transition duration-200 dark:border-card-dark-border dark:bg-card-dark-bg dark:shadow-card-dark" role="listbox" aria-label="Filter by status"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="overflow-hidden rounded-xl border border-card-border bg-card-bg shadow-card transition duration-300 hover:border-tag-border dark:border-card-dark-border dark:bg-card-dark-bg/70 dark:shadow-card-dark dark:hover:border-tag-dark-border" aria-label="Transactions table">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[760px] border-collapse">
+            <thead class="bg-bg-muted text-left font-sans text-xs font-bold leading-[18px] text-text-muted uppercase tracking-wide dark:bg-bg-dark-muted dark:text-text-dark-muted">
+              <tr>
+                <th class="px-5 py-4">Type &amp; ID</th>
+                <th class="px-5 py-4">Details</th>
+                <th class="px-5 py-4">Date</th>
+                <th class="px-5 py-4">Amount</th>
+                <th class="px-5 py-4">Status</th>
+              </tr>
+            </thead>
+            <tbody id="transactionRows" class="divide-y divide-border dark:divide-border-dark"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="hidden border-t border-border px-5 py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-dark-muted">
+          No transactions found.
+        </div>
+
+        <footer class="flex min-h-[58px] flex-col gap-3 border-t border-footer-bottom-border px-5 py-3 text-xs text-footer-text dark:border-footer-dark-bottom-border dark:text-footer-dark-text sm:flex-row sm:items-center sm:justify-between">
+          <span id="resultCount">Showing 0 transactions</span>
+          <nav id="pagination" class="flex items-center gap-2" aria-label="Transaction pages"></nav>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      const rowsPerPage = 5;
+      let allTransactions = [];
+      let filteredTransactions = [];
+      let currentPage = 1;
+
+      const typeFilter = document.querySelector("#typeFilter");
+      const typeDropdownButton = document.querySelector("#typeDropdownButton");
+      const typeDropdownIcon = document.querySelector("#typeDropdownIcon");
+      const typeDropdownLabel = document.querySelector("#typeDropdownLabel");
+      const typeDropdownMenu = document.querySelector("#typeDropdownMenu");
+      const gameFilter = document.querySelector("#gameFilter");
+      const gameDropdownButton = document.querySelector("#gameDropdownButton");
+      const gameDropdownIcon = document.querySelector("#gameDropdownIcon");
+      const gameDropdownLabel = document.querySelector("#gameDropdownLabel");
+      const gameDropdownMenu = document.querySelector("#gameDropdownMenu");
+      const statusFilter = document.querySelector("#statusFilter");
+      const statusDropdownButton = document.querySelector("#statusDropdownButton");
+      const statusDropdownIcon = document.querySelector("#statusDropdownIcon");
+      const statusDropdownLabel = document.querySelector("#statusDropdownLabel");
+      const statusDropdownMenu = document.querySelector("#statusDropdownMenu");
+      const rowsElement = document.querySelector("#transactionRows");
+      const emptyState = document.querySelector("#emptyState");
+      const resultCount = document.querySelector("#resultCount");
+      const pagination = document.querySelector("#pagination");
+
+      const iconData = {
+        Deposit: {
+          iconClass: "border-green-500/20 bg-green-500/10 text-green-500",
+          icon: '<path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></rect>',
+        },
+        "Cash In": {
+          iconClass: "border-primary/20 bg-primary/10 text-primary",
+          icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polygon>',
+        },
+        "Cash Out": {
+          iconClass: "border-orange-500/20 bg-orange-500/10 text-orange-500",
+          icon: '<path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 12h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>',
+        },
+      };
+
+      const statusClasses = {
+        Completed: "border-green-500/30 bg-green-500/10 text-green-500",
+        Processing: "border-primary/30 bg-primary/10 text-primary",
+        Failed: "border-border bg-bg-muted text-text-muted dark:border-border-dark dark:bg-bg-dark-muted dark:text-text-dark-muted",
+      };
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function normalizeGameName(details) {
+        return String(details).replace(/\s+to\s+.+$/i, "");
+      }
+
+      function buildGameFilter(transactions) {
+        const games = [...new Set(transactions.map((item) => normalizeGameName(item.details)))].sort();
+        const gameOptions = [{ value: "all", label: "All Games" }, ...games.map((game) => ({ value: game, label: game }))];
+
+        renderDropdownOptions(typeDropdownMenu, [
+          { value: "all", label: "All Types" },
+          { value: "Deposit", label: "Deposit" },
+          { value: "Cash In", label: "Cash In" },
+          { value: "Cash Out", label: "Cash Out" },
+        ]);
+        renderDropdownOptions(gameDropdownMenu, gameOptions);
+        renderDropdownOptions(statusDropdownMenu, [
+          { value: "all", label: "All Status" },
+          { value: "Completed", label: "Completed" },
+          { value: "Processing", label: "Processing" },
+          { value: "Failed", label: "Failed" },
+        ]);
+      }
+
+      function renderDropdownOptions(menu, options) {
+        menu.innerHTML = options
+          .map(
+            (option) => `
+              <button class="block w-full px-6 py-4 text-left font-sans text-[13px] font-normal leading-5 text-text-heading transition duration-200 hover:bg-bg-hover hover:text-primary dark:text-text-dark-heading dark:hover:bg-bg-dark-hover dark:hover:text-primary-dark-hover" type="button" role="option" data-value="${escapeHtml(option.value)}" data-label="${escapeHtml(option.label)}">
+                ${escapeHtml(option.label)}
+              </button>
+            `,
+          )
+          .join("");
+      }
+
+      function applyFilters() {
+        filteredTransactions = allTransactions.filter((transaction) => {
+          const typeMatches = typeFilter.value === "all" || transaction.type === typeFilter.value;
+          const gameMatches = gameFilter.value === "all" || normalizeGameName(transaction.details) === gameFilter.value;
+          const statusMatches = statusFilter.value === "all" || transaction.status === statusFilter.value;
+
+          return typeMatches && gameMatches && statusMatches;
+        });
+
+        currentPage = 1;
+        renderTable();
+      }
+
+      const dropdowns = [
+        { button: typeDropdownButton, icon: typeDropdownIcon, label: typeDropdownLabel, menu: typeDropdownMenu, input: typeFilter },
+        { button: gameDropdownButton, icon: gameDropdownIcon, label: gameDropdownLabel, menu: gameDropdownMenu, input: gameFilter },
+        { button: statusDropdownButton, icon: statusDropdownIcon, label: statusDropdownLabel, menu: statusDropdownMenu, input: statusFilter },
+      ];
+
+      function setDropdownOpen(dropdown, isOpen) {
+        dropdown.button.setAttribute("aria-expanded", String(isOpen));
+        dropdown.menu.classList.toggle("invisible", !isOpen);
+        dropdown.menu.classList.toggle("opacity-0", !isOpen);
+        dropdown.menu.classList.toggle("opacity-100", isOpen);
+        dropdown.icon.classList.toggle("rotate-180", isOpen);
+
+        if (isOpen) {
+          dropdown.icon.classList.remove("text-text-muted", "dark:text-text-dark-muted");
+          dropdown.icon.classList.add("text-primary", "dark:text-primary-dark-hover");
+        } else {
+          dropdown.icon.classList.remove("text-primary", "dark:text-primary-dark-hover");
+          dropdown.icon.classList.add("text-text-muted", "dark:text-text-dark-muted");
+        }
+      }
+
+      function closeOtherDropdowns(activeDropdown) {
+        dropdowns.forEach((dropdown) => {
+          if (dropdown !== activeDropdown) {
+            setDropdownOpen(dropdown, false);
+          }
+        });
+      }
+
+      function selectDropdownOption(dropdown, value, label) {
+        dropdown.input.value = value;
+        dropdown.label.textContent = label;
+        setDropdownOpen(dropdown, false);
+        applyFilters();
+      }
+
+      function renderTable() {
+        const start = (currentPage - 1) * rowsPerPage;
+        const visibleRows = filteredTransactions.slice(start, start + rowsPerPage);
+
+        rowsElement.innerHTML = visibleRows.map(createTransactionRow).join("");
+        emptyState.classList.toggle("hidden", filteredTransactions.length > 0);
+        resultCount.textContent = `Showing ${visibleRows.length} transactions`;
+
+        renderPagination();
+      }
+
+      function createTransactionRow(transaction) {
+        const item = iconData[transaction.type] || iconData["Cash In"];
+        const statusClass = statusClasses[transaction.status] || "border-border bg-bg-muted text-text-muted dark:border-border-dark dark:bg-bg-dark-muted dark:text-text-dark-muted";
+
+        return `
+          <tr class="h-[66px] transition duration-200 hover:bg-bg-hover dark:hover:bg-bg-dark-hover">
+            <td class="px-5 py-3">
+              <div class="flex items-center gap-3">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${item.iconClass}">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    ${item.icon}
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-sans text-sm font-bold leading-5 text-text-heading dark:text-text-dark-heading">${escapeHtml(transaction.type)}</p>
+                  <p class="mt-1 font-mono text-xs font-normal leading-[17px] text-text-dim dark:text-text-dark-dim">${escapeHtml(transaction.transactionId)}</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-5 py-3 font-sans text-sm font-normal leading-5 text-text-body dark:text-text-dark-body">${escapeHtml(transaction.details)}</td>
+            <td class="px-5 py-3">
+              <p class="font-sans text-[13px] font-normal leading-5 text-text-muted dark:text-text-dark-muted">${escapeHtml(transaction.time === "Just now" ? "Just now" : transaction.date)}</p>
+              ${transaction.time === "Just now" ? "" : `<p class="mt-1 font-sans text-xs font-normal leading-[17px] text-text-dim dark:text-text-dark-dim">${escapeHtml(transaction.time)}</p>`}
+            </td>
+            <td class="px-5 py-3 font-sans text-sm font-black leading-[21px] text-text-heading dark:text-text-dark-heading">${escapeHtml(transaction.displayAmount)}</td>
+            <td class="px-5 py-3">
+              <span class="inline-flex h-6 items-center rounded-full border px-3 font-sans text-[11px] font-bold leading-[17px] uppercase tracking-wide ${statusClass}">
+                ${escapeHtml(transaction.status)}
+              </span>
+            </td>
+          </tr>
+        `;
+      }
+
+      function renderPagination() {
+        const totalPages = Math.max(1, Math.ceil(filteredTransactions.length / rowsPerPage));
+        let pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+
+        if (totalPages > 2) {
+          pages = [1];
+
+          if (currentPage !== 1 && currentPage !== totalPages) {
+            pages.push(currentPage);
+          }
+
+          pages.push("dots-before-last", totalPages);
+        }
+
+        pagination.innerHTML = `
+          <button class="grid h-8 w-8 place-items-center rounded-lg border border-card-border bg-bg-muted text-text-muted transition hover:border-tag-border hover:bg-bg-hover hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 dark:border-card-dark-border dark:bg-bg-dark-muted dark:text-text-dark-muted dark:hover:border-tag-dark-border dark:hover:bg-bg-dark-hover dark:hover:text-tag-dark-text" type="button" ${currentPage === 1 ? "disabled" : ""} data-page="${currentPage - 1}" aria-label="Previous page">
+            <svg class="h-[14px] w-[14px]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          ${pages
+            .map((page) => {
+              if (String(page).startsWith("dots")) {
+                return `<span class="grid h-8 min-w-8 place-items-center px-2 text-sm font-semibold text-text-muted dark:text-text-dark-muted" aria-hidden="true">...</span>`;
+              }
+
+              const pageClass =
+                page === currentPage
+                  ? "border-primary bg-primary text-text-dark-heading dark:border-primary dark:bg-primary dark:text-text-dark-heading"
+                  : "border-card-border bg-bg-muted text-text-muted hover:border-tag-border hover:bg-bg-hover hover:text-primary dark:border-card-dark-border dark:bg-bg-dark-muted dark:text-text-dark-muted dark:hover:border-tag-dark-border dark:hover:bg-bg-dark-hover dark:hover:text-tag-dark-text";
+              return `<button class="h-8 min-w-8 rounded-lg border px-3 text-sm font-semibold transition ${pageClass}" type="button" data-page="${page}" aria-label="Page ${page}">${page}</button>`;
+            })
+            .join("")}
+          <button class="grid h-8 w-8 place-items-center rounded-lg border border-card-border bg-bg-muted text-text-muted transition hover:border-tag-border hover:bg-bg-hover hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 dark:border-card-dark-border dark:bg-bg-dark-muted dark:text-text-dark-muted dark:hover:border-tag-dark-border dark:hover:bg-bg-dark-hover dark:hover:text-tag-dark-text" type="button" ${currentPage === totalPages ? "disabled" : ""} data-page="${currentPage + 1}" aria-label="Next page">
+            <svg class="h-[14px] w-[14px]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        `;
+      }
+
+      pagination.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-page]");
+        if (!button || button.disabled) return;
+
+        currentPage = Number(button.dataset.page);
+        renderTable();
+      });
+
+      dropdowns.forEach((dropdown) => {
+        dropdown.button.addEventListener("click", () => {
+          const isOpen = dropdown.button.getAttribute("aria-expanded") === "true";
+          closeOtherDropdowns(dropdown);
+          setDropdownOpen(dropdown, !isOpen);
+        });
+
+        dropdown.menu.addEventListener("click", (event) => {
+          const option = event.target.closest("[data-value]");
+          if (!option) return;
+
+          selectDropdownOption(dropdown, option.dataset.value, option.dataset.label);
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-dropdown]")) {
+          dropdowns.forEach((dropdown) => setDropdownOpen(dropdown, false));
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          dropdowns.forEach((dropdown) => setDropdownOpen(dropdown, false));
+        }
+      });
+
+      async function loadTransactions() {
+        try {
+          const response = await fetch("transactions.json");
+          if (!response.ok) throw new Error("Could not load transactions.json");
+
+          allTransactions = await response.json();
+          filteredTransactions = [...allTransactions];
+          buildGameFilter(allTransactions);
+          renderTable();
+        } catch (error) {
+          rowsElement.innerHTML = "";
+          emptyState.textContent = "Unable to load transactions. Please run this page through a local server.";
+          emptyState.classList.remove("hidden");
+          resultCount.textContent = "Showing 0 transactions";
+          renderPagination();
+        }
+      }
+
+      loadTransactions();
+    </script>
+  </body>
+</html>
